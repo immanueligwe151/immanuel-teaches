@@ -1,13 +1,17 @@
 package com.immanuelteaches.enquiry;
 
+import com.immanuelteaches.email.EmailNotificationService;
+
 import org.springframework.stereotype.Service;
 
 @Service
 public class EnquiryService {
     private final EnquiryRepository enquiryRepository;
+    private final EmailNotificationService emailNotificationService;
 
-    public EnquiryService(EnquiryRepository enquiryRepository) {
+    public EnquiryService(EnquiryRepository enquiryRepository, EmailNotificationService emailNotificationService) {
         this.enquiryRepository = enquiryRepository;
+        this.emailNotificationService = emailNotificationService;
     }
 
     public EnquiryResponseDTO submitEnquiry(EnquiryRequestDTO request) {
@@ -22,6 +26,7 @@ public class EnquiryService {
         enquiry.setStatus(Enquiry.EnquiryStatus.NEW);
 
         Enquiry savedEnquiry = enquiryRepository.save(enquiry);
+        emailNotificationService.notifyNewEnquiry(savedEnquiry);
 
         return new EnquiryResponseDTO(
                 savedEnquiry.getId(),

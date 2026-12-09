@@ -8,8 +8,8 @@ export default function About(){
         >
             <div className="mx-auto max-w-7xl">
                 <SectionHeading
-                    eyebrow="About Immanuel Teaches"
-                    title="Learning made clearer"
+                    eyebrow="Learning made clearer"
+                    title="About Immanuel Teaches"
                     description="A personalised approach to academic tutoring, built around understanding, confidence and progress."
                 />
 

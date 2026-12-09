@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/enquiries")
+@CrossOrigin(origins = "http://localhost:3000", allowCredentials = "true")
 public class EnquiryController {
     private final EnquiryService enquiryService;
 
