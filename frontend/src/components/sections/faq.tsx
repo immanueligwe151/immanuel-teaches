@@ -1,30 +1,31 @@
+import { Faq } from "@/types/faqs";
 
 import SectionHeading from "@/components/ui/section-heading";
 
-const faqs = [
-    {
-        question: "What subjects do you teach?",
-        answer:
-            "I offer tutoring in Mathematics, Computer Science and Science.",
-    },
-    {
-        question: "What academic levels do you cover?",
-        answer:
-            "Tutoring is available for KS3, GCSE and A-Level students.",
-    },
-    {
-        question: "How do I arrange a tutoring session?",
-        answer:
-            "Submit an enquiry using the contact form and I will get back to you.",
-    },
-];
+async function getFaqs() : Promise<Faq[]> {
+    const response = await fetch(
+        "http://localhost:8080/api/faqs",
+        {
+            cache: "no-store"
+        }
+    );
 
-export default function FAQ() {
+    if (!response.ok) {
+        throw new Error("Failed to fetch FAQs");
+    }
+
+    return response.json();
+}
+
+export default async function FAQ() {
+    const faqs = await getFaqs();
+
     return (
         <section
-            id="faq"
+            id="faqs"
             className="scroll-mt-24 bg-brand-pale px-6 py-20"
         >
+
             <div className="mx-auto max-w-3xl">
 
                 <SectionHeading
@@ -39,12 +40,12 @@ export default function FAQ() {
 
                     {faqs.map((faq) => (
                         <details
-                            key={faq.question}
+                            key={faq.id}
                             className="group rounded-2xl border border-blue-200/80 bg-white p-6 shadow-sm transition-all duration-300 hover:border-brand-blue/50 hover:shadow-md open:border-brand-blue/60 open:shadow-md"
                         >
                             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-brand-navy marker:hidden [&::-webkit-details-marker]:hidden">
                                 <span className="leading-relaxed">
-                                    {faq.question}
+                                    {faq.id}.    {faq.question}
                                 </span>
 
                                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-50 text-brand-blue transition-transform duration-300 group-open:rotate-180">

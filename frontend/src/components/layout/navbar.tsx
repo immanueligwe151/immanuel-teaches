@@ -7,7 +7,7 @@ const navigation = [
     { label: "About", href: "#about" },
     { label: "Subjects", href: "#subjects" },
     { label: "Pricing", href: "#pricing" },
-    { label: "FAQs", href: "#faq" },
+    { label: "FAQs", href: "#faqs" },
     { label: "Contact", href: "#contact" },
 ];
 
