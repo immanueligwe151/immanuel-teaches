@@ -92,6 +92,8 @@ export default function Contact() {
                     eyebrow="Get in touch"
                     title="Ready to get started?"
                     description="Have a question or want to arrange tutoring? I'd love to hear from you."
+                    align="center"
+                    bg="blue"
                 />
 
                 <div className="mx-auto max-w-2xl rounded-2xl border border-blue-200 bg-brand-pale p-8">

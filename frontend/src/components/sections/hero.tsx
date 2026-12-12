@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export default function Hero(){
+export default function Hero() {
     return (
         <section className="overflow-hidden bg-brand-pale">
             <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-2">
@@ -11,25 +11,34 @@ export default function Hero(){
                         Understand More.
                         <span className="block text-brand-blue">
                             Achieve More.
-                        </span>  
+                        </span>
                     </h1>
 
                     <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-                        Helping students understand difficult concepts, build confidence and achieve their goals.
+                        Personalised mathematics tutoring that helps students master challenging concepts, build confidence and achieve their academic potential.
                     </p>
 
                     <div className="mt-8 flex flex-wrap gap-4">
                         <Link
                             href="#contact"
-                            className="rounded-xl bg-brand-blue px-6 py-3 font-semibold text-white hover:bg-brand-navy"
+                            className="inline-flex items-center justify-center rounded-xl
+                            bg-brand-blue px-7 py-3.5 font-semibold text-white
+                            shadow-md transition-all duration-200
+                            hover:-translate-y-0.5 hover:bg-brand-navy hover:shadow-lg
+                            focus-visible:outline-2 focus-visible:outline-offset-4
+                            focus-visible:outline-brand-blue"
                         >
                             Enquire Now
                         </Link>
                     </div>
 
-                    <p className="mt-8 text-sm font-semibold text-brand-navy">
-                        KS3 . GCSE . A-Level
-                    </p>
+                    <div className="mt-8 flex flex-wrap items-center gap-3 text-xl font-semibold text-brand-navy">
+                        <span>KS3</span>
+                        <span className="text-brand-blue">•</span>
+                        <span>GCSE</span>
+                        <span className="text-brand-blue">•</span>
+                        <span>A-Level</span>
+                    </div>
                 </div>
 
                 <div className="relative mx-auto w-full max-w-lg">
