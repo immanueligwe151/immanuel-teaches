@@ -5,9 +5,11 @@ import { DropdownArrow } from "@/components/ui/dropdown-arrow";
 
 import { Suspense } from "react";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
 async function getFaqs(): Promise<Faq[]> {
     const response = await fetch(
-        "http://localhost:8080/api/faqs",
+        `${API_URL}/api/faqs`,
         {
             cache: "no-store"
         }

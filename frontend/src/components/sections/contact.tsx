@@ -4,6 +4,8 @@ import { useState, SubmitEvent, ChangeEvent } from "react";
 
 import SectionHeading from "@/components/ui/section-heading";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
+
 type EnquiryFormData = {
     fullName: string;
     emailAddress: string;
@@ -45,7 +47,7 @@ export default function Contact() {
 
         try {
             const response = await fetch(
-                "http://localhost:8080/api/enquiries",
+                `${API_URL}/api/enquiries`,
                 {
                     method: "POST",
                     headers: {
